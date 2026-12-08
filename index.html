@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FASO SIGNATURE">
+<title>FASO SIGNATURE — Gestion</title>
+<style>
+:root{--bg:#f4f6f8;--panel:#fff;--ink:#18212f;--muted:#6b7280;--line:#e5e7eb;--gold:#b68b45;--dark:#111827;--green:#15803d;--red:#b91c1c;--blue:#1d4ed8;--radius:16px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{background:linear-gradient(120deg,#111827,#293344);color:#fff;padding:18px 16px 14px;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #0002}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:42px;height:42px;border:1px solid #c8a66a;border-radius:50%;display:grid;place-items:center;color:#d9bc83;font-weight:800;letter-spacing:1px}.brand h1{font-size:17px;margin:0;letter-spacing:1.8px}.brand small{color:#d1d5db;display:block;margin-top:2px}
+.headerline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:12px;color:#d1d5db;font-size:12px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:105px;z-index:4}
+nav select{white-space:nowrap;min-width:0}nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#374151;padding:8px 11px;border-radius:999px;font-weight:600}
+nav button.active{background:var(--dark);color:#fff;border-color:var(--dark)}
+main{max-width:1100px;margin:auto;padding:16px}
+h2{font-size:20px;margin:4px 0 14px}h3{font-size:15px;margin:0 0 10px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px;box-shadow:0 2px 8px #1111;min-width:0}.metric{font-size:22px;font-weight:800;margin-top:6px}.muted{color:var(--muted)}.small{font-size:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+button,.btn{cursor:pointer;border:0;border-radius:10px;padding:10px 13px;font-weight:650;background:var(--dark);color:#fff}
+button.secondary,.btn.secondary{background:#eef0f3;color:#263244;border:1px solid var(--line)}
+button.gold{background:var(--gold);color:#111827}button.danger{background:#fee2e2;color:#991b1b}
+button:disabled{opacity:.5;cursor:not-allowed}
+.section{display:none}.section.active{display:block}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label{display:block;font-size:12px;font-weight:700;color:#4b5563;margin-bottom:4px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:9px;background:#fff;color:var(--ink);font:inherit;min-width:0}
+textarea{min-height:72px;resize:vertical}.full{grid-column:1/-1}
+.tablewrap{overflow:auto;margin-top:12px}table{width:100%;border-collapse:collapse;min-width:600px;background:#fff}th,td{padding:10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#6b7280;background:#f9fafb}td .small{display:block}
+.empty{text-align:center;padding:24px;color:var(--muted)}
+.badge{display:inline-block;padding:3px 8px;border-radius:999px;background:#f3f4f6;font-size:11px;font-weight:700}.badge.ok{background:#dcfce7;color:#166534}.badge.warn{background:#fef3c7;color:#92400e}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.notice{background:#fffbeb;border:1px solid #fcd34d;padding:12px;border-radius:12px;color:#78350f;margin:12px 0}
+.success{background:#ecfdf5;border-color:#86efac;color:#166534}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:20;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modalbox{background:#fff;border-radius:18px;padding:18px;max-width:620px;width:100%;max-height:90vh;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+footer{text-align:center;color:#9ca3af;font-size:11px;padding:25px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}nav{top:105px}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.metric{font-size:19px}main{padding:12px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr 1fr}.brand h1{font-size:15px}}
+@media print{
+ body{background:#fff;color:#000}header,nav,footer,.actions,button,.notice,.modal,#backup,.section:not(.active){display:none!important}
+ main{max-width:none;padding:0}.section.active{display:block!important}.card{box-shadow:none;border:0;padding:0}
+ table{min-width:0;width:100%;font-size:11px}th,td{padding:6px;border:1px solid #bbb;color:#000}
+ h2,h3{color:#000}.print-head{display:block!important}
+}
+.print-head{display:none;margin-bottom:16px}
+#lockScreen{display:none;position:fixed;inset:0;background:#111827;z-index:1000;color:#fff;align-items:center;justify-content:center;padding:20px}
+#lockScreen.show{display:flex}#lockScreen .lockbox{width:min(360px,100%);background:#fff;color:#111827;border-radius:18px;padding:24px;text-align:center}
+#lockScreen input{text-align:center;font-size:22px;letter-spacing:8px;margin:12px 0}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="mark">FS</div><div><h1>FASO SIGNATURE</h1><small>Gestion du salon · Bobo-Dioulasso</small></div></div>
+ <div class="headerline"><span id="todayLabel"></span><span><span id="storageLabel">Stockage local actif</span> · <button class="secondary" style="padding:5px 9px;font-size:11px" onclick="manageLock()">Verrouiller / PIN</button></span></div>
+</header>
+<nav id="nav" aria-label="Navigation principale" style="display:flex;align-items:center">
+ <label for="navSelect" style="margin:0;white-space:nowrap;color:#374151">Rubrique</label>
+ <select id="navSelect" aria-label="Choisir une rubrique" style="max-width:260px;font-weight:700">
+  <option value="dashboard">Accueil</option>
+  <option value="activitiesHome">Activités</option>
+  <option value="clientsHome">Clients</option>
+  <option value="salonHome">Salon</option>
+  <option value="stockHome">Stock</option>
+ </select>
+</nav>
+<main>
+<section id="dashboard" class="section active">
+ <div class="toolbar"><div><h2>Tableau de bord</h2><div class="muted small">Vue synthétique de l'activité du salon</div></div><button class="gold" onclick="go('services')">+ Nouvelle prestation</button></div>
+ <div class="grid">
+  <div class="card"><div class="muted small">Recettes du jour</div><div class="metric" id="mRevenue">0 F</div></div>
+  <div class="card"><div class="muted small">Dépenses du jour</div><div class="metric" id="mExpenses">0 F</div></div>
+  <div class="card"><div class="muted small">Prestations du jour</div><div class="metric" id="mServices">0</div></div>
+  <div class="card"><div class="muted small">Clients enregistrés</div><div class="metric" id="mClients">0</div></div>
+ </div>
+ <div class="grid" style="margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="card"><h3>Activité récente</h3><div id="recentActivity" class="muted small">Aucune activité enregistrée.</div></div>
+  <div class="card"><h3>Alertes de stock</h3><div id="stockAlerts" class="muted small">Aucune alerte.</div></div>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>Accès rapides</h3><div class="actions">
+  <button onclick="go('reports')">Rapports & statistiques</button>
+  <button class="secondary" onclick="go('backup')">Sauvegarde & cloud</button>
+  <button class="secondary" onclick="go('activitiesHome')">Toutes les activités</button>
+ </div></div>
+ <div class="notice">Important : les profils Admin/User sont des verrous locaux simples, pas une authentification cloud ni un chiffrement des données. Les données sont enregistrées sur cet appareil ; la synchronisation cloud reste manuelle. Ne restaurez pas une sauvegarde sans vérifier son contenu.</div>
+</section>
+
+<section id="activitiesHome" class="section">
+ <div class="toolbar"><div><h2>Activités</h2><div class="muted small">Toutes les opérations quotidiennes du salon, regroupées au même endroit.</div></div></div>
+ <div class="grid">
+  <div class="card"><h3>Prestations du jour</h3><p class="muted small">Enregistrer une prestation, un paiement, un coiffeur et imprimer un ticket.</p><button onclick="go('services')">Ouvrir les prestations</button></div>
+  <div class="card"><h3>Caisse & recettes</h3><p class="muted small">Consulter les encaissements et imprimer le journal de caisse.</p><button onclick="go('cash')">Ouvrir la caisse</button></div>
+  <div class="card"><h3>Dépenses</h3><p class="muted small">Ajouter et consulter les sorties d'argent.</p><button onclick="go('expenses')">Gérer les dépenses</button></div>
+  <div class="card"><h3>Rapports</h3><p class="muted small">Consulter les recettes, dépenses, solde estimé et prestations.</p><button onclick="go('reports')">Voir les statistiques</button></div>
+ </div>
+</section>
+
+<section id="clientsHome" class="section">
+ <div class="toolbar"><div><h2>Clients</h2><div class="muted small">Fiches clients, abonnements, fidélité et messages WhatsApp.</div></div></div>
+ <div class="grid">
+  <div class="card"><h3>Répertoire clients</h3><p class="muted small">Ajouter, consulter, imprimer et contacter individuellement les clients.</p><button onclick="go('clients')">Ouvrir les clients</button></div>
+  <div class="card"><h3>Abonnements & fidélité</h3><p class="muted small">Créer ou renouveler un abonnement, suivre les crédits et les points.</p><button onclick="go('loyalty')">Gérer les abonnements</button></div>
+  <div class="card"><h3>WhatsApp hebdomadaire</h3><p class="muted small">Préparer un message personnalisé depuis la fiche de chaque client. L'envoi est confirmé manuellement dans WhatsApp.</p><button onclick="go('clients')">Choisir un client</button></div>
+  <div class="card"><h3>Fin d'abonnement</h3><p class="muted small">Préparer une alerte depuis la liste des abonnements, pour chaque client concerné.</p><button onclick="go('loyalty')">Voir les abonnements</button></div>
+ </div>
+</section>
+
+<section id="salonHome" class="section">
+ <div class="toolbar"><div><h2>Salon</h2><div class="muted small">Paramètres et organisation de l'équipe et des prestations.</div></div></div>
+ <div class="grid">
+  <div class="card"><h3>Prestations & tarifs</h3><p class="muted small">Ajouter, modifier ou supprimer les services et leurs prix.</p><button onclick="go('catalog')">Gérer les tarifs</button></div>
+  <div class="card"><h3>Personnel & salaires</h3><p class="muted small">Ajouter les employés et enregistrer les paiements de salaires.</p><button onclick="go('staff')">Gérer le personnel</button></div>
+  <div class="card"><h3>Présences</h3><p class="muted small">Pointer les arrivées, départs, repos, absences et imprimer la liste.</p><button onclick="go('attendance')">Gérer les présences</button></div>
+ </div>
+</section>
+
+<section id="stockHome" class="section">
+ <div class="toolbar"><div><h2>Stock</h2><div class="muted small">Produits, quantités, seuils d'alerte et réapprovisionnement.</div></div></div>
+ <div class="grid">
+  <div class="card"><h3>Produits en stock</h3><p class="muted small">Ajouter un produit, mettre à jour sa quantité et consulter les alertes.</p><button onclick="go('stock')">Gérer le stock</button></div>
+  <div class="card"><h3>Alertes de stock</h3><p class="muted small">Repérer les produits dont la quantité atteint le seuil d'alerte.</p><button onclick="go('stock')">Voir les niveaux</button></div>
+ </div>
+</section>
+
+<section id="services" class="section">
+ <div class="print-head"><h1>FASO SIGNATURE — Prestations</h1><p>Journal des prestations quotidiennes</p></div>
+ <div class="toolbar"><div><h2>Prestations quotidiennes</h2><div class="muted small">Chaque prestation payée alimente automatiquement la caisse.</div></div><div class="actions"><button class="secondary" onclick="go('activitiesHome')">← Activités</button><button onclick="openForm('service')">+ Ajouter</button></div></div>
+ <div class="card">
+  <form id="serviceForm" class="formgrid">
+   <div><label>Date</label><input name="date" type="date" required></div>
+   <div><label>Heure</label><input name="time" type="time"></div>
+   <div><label>Client</label><input name="client" list="clientOptions" placeholder="Nom du client"></div>
+   <div><label>Téléphone (facultatif)</label><input name="phone" inputmode="tel"></div>
+   <div><label>Prestation</label><select name="service" id="serviceChoice" required><option value="">Choisir une prestation</option></select></div>
+   <div><label>Coiffeur responsable</label><input name="hairdresser" list="staffOptions" placeholder="Nom du coiffeur"></div>
+   <div><label>Prix (FCFA)</label><input name="amount" id="serviceAmount" type="number" min="0" step="50" required></div>
+   <div><label>Mode de paiement</label><select name="payment"><option>Espèces</option><option>Mobile Money</option><option>Carte</option><option>Crédit abonnement</option><option>Non payé</option></select></div>
+   <div class="full"><label>Note (facultatif)</label><input name="note" placeholder="Détail utile"></div>
+   <div class="full actions"><button type="submit">Enregistrer la prestation</button><button type="reset" class="secondary">Effacer</button></div>
+  </form>
+ </div>
+ <datalist id="clientOptions"></datalist><datalist id="staffOptions"></datalist>
+ <div class="toolbar" style="margin-top:18px"><h3>Historique des prestations</h3><div class="actions"><input id="serviceFilter" type="date" style="max-width:180px"><button class="secondary" onclick="printServices()">Imprimer les prestations</button></div></div>
+ <div class="tablewrap"><table><thead><tr><th>Date / heure</th><th>Client</th><th>Prestation</th><th>Coiffeur</th><th>Montant</th><th>Paiement</th><th>Action</th></tr></thead><tbody id="serviceRows"></tbody></table></div>
+</section>
+
+<section id="clients" class="section">
+ <div class="print-head"><h1>FASO SIGNATURE — Liste des clients</h1><p>Répertoire clientèle</p></div>
+ <div class="toolbar"><div><h2>Clients & WhatsApp</h2><div class="muted small">Préparez les messages individuellement ; chaque envoi est confirmé manuellement dans WhatsApp.</div></div><div class="actions"><button class="secondary" onclick="printClients()">Imprimer la liste</button><button onclick="openForm('client')">+ Nouveau client</button></div></div>
+ <div class="card"><h3>Actions WhatsApp</h3><p class="small muted">Le message hebdomadaire se prépare depuis la ligne du client. L'alerte de fin d'abonnement se prépare depuis la ligne de son abonnement.</p><div class="actions"><button class="secondary" onclick="document.getElementById('clientForm').scrollIntoView({behavior:'smooth'})">Ajouter un client avant de lui écrire</button><button class="secondary" onclick="go('loyalty')">Messages de fin d'abonnement</button></div></div>
+ <div class="card"><form id="clientForm" class="formgrid">
+  <div><label>Nom complet</label><input name="name" required></div><div><label>Téléphone</label><input name="phone" inputmode="tel"></div>
+  <div><label>Type</label><select name="type"><option>Client régulier</option><option>Abonné</option><option>Nouveau client</option></select></div>
+  <div><label>Fin d'abonnement (si applicable)</label><input name="expiry" type="date"></div>
+  <div class="full"><label>Notes</label><input name="note"></div><div class="full"><button>Enregistrer le client</button></div>
+ </form></div>
+ <div class="tablewrap"><table><thead><tr><th>Client</th><th>Téléphone</th><th>Type</th><th>Fin abonnement</th><th>WhatsApp</th><th>Action</th></tr></thead><tbody id="clientRows"></tbody></table></div>
+</section>
+
+<section id="catalog" class="section">
+ <div class="toolbar"><div><h2>Catalogue des prestations et tarifs</h2><div class="muted small">Tarifs modifiables par l'administrateur. Les prix historiques restent inchangés.</div></div></div>
+ <div class="card"><form id="catalogForm" class="formgrid"><div><label>Nom de la prestation</label><input name="name" required placeholder="Ex. Coupe homme"></div><div><label>Tarif (FCFA)</label><input name="price" type="number" min="0" required></div><div><label>Catégorie</label><input name="category" placeholder="Coiffure, soin, beauté…"></div><div><label>Durée indicative (minutes)</label><input name="duration" type="number" min="0"></div><div class="full"><button>Ajouter au catalogue</button></div></form></div>
+ <div class="tablewrap"><table><thead><tr><th>Prestation</th><th>Catégorie</th><th>Durée</th><th>Tarif</th><th>Actions</th></tr></thead><tbody id="catalogRows"></tbody></table></div>
+</section>
+
+<section id="loyalty" class="section">
+ <div class="toolbar"><div><h2>Abonnements & fidélité</h2><div class="muted small">Suivi séparé des ventes ordinaires : un abonnement encaissé est enregistré une seule fois.</div></div></div>
+ <div class="card"><h3>Formules mensuelles (tarifs modifiables)</h3><p class="muted small">Montants ci-dessous proposés à titre provisoire : vérifiez leur rentabilité avant de les communiquer aux clients. Toutes les prestations homme et femme sont éligibles.</p>
+  <form id="plansForm" class="formgrid">
+   <div><label>Pass Essentiel — prix mensuel (FCFA)</label><input name="essentialPrice" type="number" min="0" required value="5000"></div><div><label>Crédit Pass Essentiel (FCFA)</label><input name="essentialCredit" type="number" min="0" required value="5000"></div>
+   <div><label>Pass Confort — prix mensuel (FCFA)</label><input name="comfortPrice" type="number" min="0" required value="10000"></div><div><label>Crédit Pass Confort (FCFA)</label><input name="comfortCredit" type="number" min="0" required value="10500"></div>
+   <div><label>Pass Signature — prix mensuel (FCFA)</label><input name="signaturePrice" type="number" min="0" required value="20000"></div><div><label>Crédit Pass Signature (FCFA)</label><input name="signatureCredit" type="number" min="0" required value="22000"></div>
+   <div class="full"><button type="submit">Enregistrer les formules</button></div>
+  </form></div>
+ <div class="card" style="margin-top:12px"><h3>Enregistrer / renouveler un abonnement</h3><form id="subscriptionForm" class="formgrid">
+  <div><label>Client</label><select name="clientId" id="subscriptionClient" required></select></div>
+  <div><label>Formule mensuelle</label><select name="planCode" id="planChoice" required><option value="essential">Pass Essentiel</option><option value="comfort">Pass Confort</option><option value="signature">Pass Signature</option></select></div>
+  <div><label>Montant payé (FCFA)</label><input name="amount" id="planAmount" type="number" min="0" required></div><div><label>Crédit ajouté (FCFA)</label><input name="creditGranted" id="planCredit" type="number" min="0" required></div>
+  <div><label>Date de début</label><input name="start" type="date" required></div><div><label>Date de fin</label><input name="end" type="date" required></div>
+  <div><label>Mode de paiement</label><select name="payment"><option>Espèces</option><option>Mobile Money</option><option>Carte</option><option>Non payé</option></select></div><div><label>Note</label><input name="note"></div>
+  <div class="full"><p class="small muted">Le renouvellement est manuel. Le crédit non utilisé est reporté et ajouté au nouveau crédit ; chaque lot conserve sa date d’expiration, fixée à un mois après la fin de sa période.</p><button>Enregistrer le paiement et activer</button></div>
+ </form></div>
+ <div class="card" style="margin-top:12px"><h3>Portefeuille abonnements</h3><p class="muted small">Le crédit est utilisable sur toutes les prestations. Lorsqu'une prestation est réglée par abonnement, elle ne crée pas une deuxième recette en caisse.</p><div class="tablewrap"><table><thead><tr><th>Client</th><th>Crédit disponible</th><th>Expiration la plus proche</th></tr></thead><tbody id="walletRows"></tbody></table></div></div>
+ <div class="card" style="margin-top:12px"><h3>Fidélité client</h3><p class="muted small">Les points sont cumulés automatiquement sur les prestations payées. Le barème doit être défini par l'administrateur.</p><div class="formgrid"><div><label>FCFA dépensés pour 1 point</label><input id="pointsRate" type="number" min="1" value="1000"></div><div><label>Récompense à partir de (points)</label><input id="pointsReward" type="number" min="1" value="20"></div><div class="full"><button type="button" onclick="saveLoyaltyRules()">Enregistrer le barème</button></div></div></div>
+ <div class="tablewrap"><h3>Abonnements enregistrés</h3><table><thead><tr><th>Client</th><th>Formule</th><th>Validité</th><th>Séances restantes</th><th>Payé</th><th>Statut</th><th>Action</th></tr></thead><tbody id="subscriptionRows"></tbody></table></div>
+ <div class="tablewrap"><h3>Comptes fidélité</h3><table><thead><tr><th>Client</th><th>Téléphone</th><th>Points</th><th>Récompense</th></tr></thead><tbody id="loyaltyRows"></tbody></table></div>
+</section>
+
+<section id="reports" class="section">
+ <div class="toolbar"><div><h2>Rapports & statistiques</h2><div class="muted small">Synthèse calculée à partir des enregistrements disponibles. Les prestations couvertes par abonnement ne sont pas ajoutées une seconde fois aux recettes.</div></div><button class="secondary" onclick="printSection('reports')">Imprimer le rapport</button></div>
+ <div class="card"><div class="formgrid"><div><label>Du</label><input id="reportStart" type="date"></div><div><label>Au</label><input id="reportEnd" type="date"></div><div class="full"><button type="button" onclick="renderReports()">Actualiser les statistiques</button></div></div></div>
+ <div class="grid" style="margin-top:12px"><div class="card"><div class="muted small">Recettes encaissées</div><div class="metric" id="rRevenue">0 FCFA</div></div><div class="card"><div class="muted small">Dépenses</div><div class="metric" id="rExpenses">0 FCFA</div></div><div class="card"><div class="muted small">Solde estimé</div><div class="metric" id="rNet">0 FCFA</div></div><div class="card"><div class="muted small">Prestations réalisées</div><div class="metric" id="rCount">0</div></div></div>
+ <div class="grid" style="margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))"><div class="card"><h3>Prestations les plus demandées</h3><div id="rTopServices" class="small"></div></div><div class="card"><h3>Activité par coiffeur</h3><div id="rHairdressers" class="small"></div></div></div>
+</section>
+
+<section id="cash" class="section">
+ <div class="print-head"><h1>FASO SIGNATURE — Journal de caisse</h1><p>Recettes enregistrées</p></div>
+ <div class="toolbar"><div><h2>Caisse & recettes</h2><div class="muted small">Les prestations payées sont reportées automatiquement.</div></div><div class="actions"><button class="secondary" onclick="go('activitiesHome')">← Activités</button><button class="secondary" onclick="printCashJournal()">Imprimer le journal de caisse</button></div></div>
+ <div class="grid"><div class="card"><div class="muted small">Recettes totales</div><div class="metric" id="cashTotal">0 F</div></div><div class="card"><div class="muted small">Nombre de paiements</div><div class="metric" id="cashCount">0</div></div></div>
+ <div class="tablewrap"><table><thead><tr><th>Date</th><th>Libellé</th><th>Mode</th><th>Montant</th></tr></thead><tbody id="cashRows"></tbody></table></div>
+ <div class="notice">Pour éviter les doubles recettes, les paiements des prestations sont calculés depuis le registre des prestations. Ne saisissez pas une deuxième fois la même vente ici.</div>
+</section>
+
+<section id="expenses" class="section">
+ <div class="toolbar"><div><h2>Dépenses</h2><div class="muted small">Enregistrez les sorties d'argent.</div></div><button class="secondary" onclick="go('activitiesHome')">← Activités</button></div>
+ <div class="card"><form id="expenseForm" class="formgrid">
+  <div><label>Date</label><input name="date" type="date" required></div><div><label>Catégorie</label><select name="category"><option>Produits</option><option>Loyer</option><option>Électricité / eau</option><option>Salaires</option><option>Marketing</option><option>Entretien</option><option>Autre</option></select></div>
+  <div><label>Libellé</label><input name="label" required></div><div><label>Montant (FCFA)</label><input name="amount" type="number" min="0" required></div>
+  <div><label>Mode de paiement</label><select name="payment"><option>Espèces</option><option>Mobile Money</option><option>Banque</option></select></div><div><label>Bénéficiaire (facultatif)</label><input name="beneficiary"></div>
+  <div class="full"><button>Enregistrer la dépense</button></div>
+ </form></div>
+ <div class="tablewrap"><table><thead><tr><th>Date</th><th>Catégorie / libellé</th><th>Bénéficiaire</th><th>Montant</th><th>Action</th></tr></thead><tbody id="expenseRows"></tbody></table></div>
+</section>
+
+<section id="staff" class="section">
+ <div class="toolbar"><div><h2>Personnel & salaires</h2><div class="muted small">Les salaires saisis ici sont des données de suivi, pas des montants prédéfinis.</div></div><button class="secondary" onclick="go('salonHome')">← Salon</button></div>
+ <div class="card"><form id="staffForm" class="formgrid">
+  <div><label>Nom complet</label><input name="name" required></div><div><label>Fonction</label><select name="role"><option>Coiffeur / coiffeuse</option><option>Caissier / caissière</option><option>Responsable</option><option>Marketing</option><option>Autre</option></select></div>
+  <div><label>Téléphone</label><input name="phone"></div><div><label>Salaire mensuel de base (FCFA)</label><input name="salary" type="number" min="0"></div>
+  <div class="full"><button>Ajouter au personnel</button></div>
+ </form></div>
+ <div class="tablewrap"><table><thead><tr><th>Nom</th><th>Fonction</th><th>Téléphone</th><th>Salaire de base</th><th>Action</th></tr></thead><tbody id="staffRows"></tbody></table></div>
+ <div class="card" style="margin-top:14px"><h3>Enregistrer un paiement de salaire</h3><form id="payrollForm" class="formgrid">
+  <div><label>Employé</label><select name="staffId" id="payStaff" required></select></div><div><label>Mois</label><input name="month" type="month" required></div>
+  <div><label>Montant payé (FCFA)</label><input name="amount" type="number" min="0" required></div><div><label>Prime / retenue / note</label><input name="note"></div><div class="full"><button>Enregistrer le paiement</button></div>
+ </form></div>
+ <div class="tablewrap"><table><thead><tr><th>Date</th><th>Employé</th><th>Mois</th><th>Montant</th><th>Note</th></tr></thead><tbody id="payrollRows"></tbody></table></div>
+</section>
+
+<section id="attendance" class="section">
+ <div class="print-head"><h1>FASO SIGNATURE — Liste de présence</h1><p>Pointage du personnel</p></div>
+ <div class="toolbar"><div><h2>Présences</h2><div class="muted small">Pointage quotidien du personnel.</div></div><div class="actions"><button class="secondary" onclick="go('salonHome')">← Salon</button><button class="secondary" onclick="printAttendance()">Imprimer la liste de présence</button></div></div>
+ <div class="card"><form id="attendanceForm" class="formgrid">
+  <div><label>Employé</label><select name="staffId" id="attendanceStaff" required></select></div><div><label>Date</label><input name="date" type="date" required></div>
+  <div><label>Arrivée</label><input name="start" type="time"></div><div><label>Départ</label><input name="end" type="time"></div>
+  <div><label>Statut</label><select name="status"><option>Présent</option><option>Absent</option><option>Repos</option><option>Retard</option><option>Congé</option></select></div><div><label>Observation</label><input name="note"></div>
+  <div class="full"><button>Enregistrer la présence</button></div>
+ </form></div>
+ <div class="tablewrap"><table><thead><tr><th>Date</th><th>Employé</th><th>Horaires</th><th>Statut</th><th>Observation</th><th>Action</th></tr></thead><tbody id="attendanceRows"></tbody></table></div>
+</section>
+
+<section id="stock" class="section">
+ <div class="toolbar"><div><h2>Stocks</h2><div class="muted small">Suivi des produits et consommables.</div></div><button class="secondary" onclick="go('stockHome')">← Stock</button></div>
+ <div class="card"><form id="stockForm" class="formgrid">
+  <div><label>Produit</label><input name="name" required></div><div><label>Quantité actuelle</label><input name="qty" type="number" step="0.01" required></div>
+  <div><label>Seuil d'alerte</label><input name="threshold" type="number" step="0.01" value="2"></div><div><label>Unité</label><input name="unit" placeholder="pièce, flacon, kg…"></div>
+  <div><label>Prix d'achat unitaire (FCFA)</label><input name="price" type="number" min="0"></div><div><label>Fournisseur (facultatif)</label><input name="supplier"></div>
+  <div class="full"><button>Ajouter / actualiser le produit</button></div>
+ </form></div>
+ <div class="tablewrap"><table><thead><tr><th>Produit</th><th>Quantité</th><th>Seuil</th><th>Prix unitaire</th><th>État</th><th>Action</th></tr></thead><tbody id="stockRows"></tbody></table></div>
+</section>
+
+<section id="backup" class="section">
+ <h2>Sauvegarde & synchronisation</h2>
+ <div class="card">
+  <h3>Accès administrateur et utilisateur</h3><p class="muted small">Configurez deux codes distincts. L’administrateur dispose de tous les modules ; l’utilisateur a un accès limité aux opérations courantes.</p><div class="actions"><button class="secondary" onclick="setupAccess()">Configurer / changer les codes PIN</button></div><h3>Sauvegarde locale JSON</h3><p class="muted">Exportez régulièrement une copie complète de vos données. Conservez-la dans un endroit sûr.</p>
+  <div class="actions"><button onclick="exportData()">Exporter mes données</button><button class="secondary" onclick="document.getElementById('importFile').click()">Importer une sauvegarde JSON</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+  <div class="notice">L'importation remplace les données présentes dans cette application. Faites d'abord un export de sécurité. Vérifiez toujours que le fichier JSON provient de FASO SIGNATURE.</div>
+ </div>
+ <div class="card" style="margin-top:12px">
+  <h3>Synchronisation automatique — Firebase</h3>
+  <p>Projet connecté à la configuration : <strong>faso-signature</strong></p>
+  <div class="formgrid">
+   <div><label>Adresse e-mail Firebase</label><input id="cloudEmail" type="email" autocomplete="username" placeholder="Votre e-mail Firebase"></div>
+   <div><label>Mot de passe Firebase</label><input id="cloudPassword" type="password" autocomplete="current-password" placeholder="Mot de passe du compte"></div>
+   <div class="full actions"><button type="button" onclick="cloudSignIn()">Se connecter à Firebase</button><button type="button" class="secondary" onclick="cloudSignOut()">Se déconnecter</button></div>
+  </div>
+  <p id="cloudStatus" class="notice">Non connecté. Les données restent enregistrées sur cet appareil.</p>
+  <div class="actions"><button type="button" onclick="syncToCloud()">Envoyer maintenant vers Firebase</button><button type="button" class="secondary" onclick="syncFromCloud()">Restaurer maintenant depuis Firebase</button></div>
+  <p class="muted small">Après connexion, les nouvelles modifications sont synchronisées automatiquement entre les appareils connectés au même compte. Au premier raccordement, si une sauvegarde cloud existe déjà, l'application vous demandera de choisir la sauvegarde à conserver. Les boutons ci-dessus restent disponibles pour forcer un envoi ou une restauration.</p>
+  <details><summary>Règles Firestore à publier avant la première synchronisation</summary>
+  <p class="small muted">Dans Firebase Console → Firestore Database → Règles, remplacez les règles de blocage par celles-ci, puis cliquez sur Publier.</p>
+  <pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#111827;color:#f9fafb;padding:12px;border-radius:10px;font-size:11px">rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{userId}/salonData/{docId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}</pre>
+  </details>
+  <p class="muted small">Utilise le compte e-mail/mot de passe déjà activé dans Firebase. Ne communiquez jamais votre mot de passe. La synchronisation automatique utilise un document Firestore par compte (limite Firestore d'environ 1 Mio par document). Pour un usage multi-appareils, activez les règles ci-dessus et l'authentification e-mail/mot de passe dans Firebase.</p>
+ </div>
+ <div class="card" style="margin-top:12px"><h3>Informations sur cette installation</h3><div id="dataInfo" class="muted small"></div><div class="actions"><button class="danger" onclick="clearData()">Effacer toutes les données locales</button></div><p class="small muted">Action irréversible. N'utilisez pas ce bouton sauf si vous savez exactement pourquoi.</p></div>
+</section>
+</main>
+<footer>FASO SIGNATURE · Version V5.2 · Accès Admin renforcé · Tarifs actualisés · Données conservées sur cet appareil</footer>
+
+<div class="modal" id="editModal"><div class="modalbox"><div class="modalhead"><strong id="modalTitle">Modifier</strong><button class="secondary" onclick="closeModal()">Fermer</button></div><div id="modalBody"></div></div></div>
+<div id="lockScreen"><div class="lockbox"><div class="mark" style="margin:0 auto 12px;background:#111827">FS</div><h2>FASO SIGNATURE</h2><p class="muted">Application verrouillée</p><label for="unlockRole">Profil</label><select id="unlockRole"><option value="admin">Administrateur</option><option value="user">Utilisateur</option></select><label for="unlockPin">Code PIN</label><input id="unlockPin" type="password" inputmode="numeric" maxlength="8" placeholder="••••"><button onclick="unlockApp()">Déverrouiller</button><p id="lockError" style="color:#b91c1c;font-size:12px"></p></div></div>
+<script>
+const KEY='faso_signature_rebuild_v1';
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const money=n=>(Number(n)||0).toLocaleString('fr-FR')+' FCFA';
+const defaultPlans=()=>({essential:{name:'Pass Essentiel',price:5000,credit:5000},comfort:{name:'Pass Confort',price:10000,credit:10500},signature:{name:'Pass Signature',price:20000,credit:22000}});
+const blank=()=>({clients:[],services:[],expenses:[],staff:[],payroll:[],attendance:[],stock:[],catalog:[],subscriptions:[],subscriptionWallets:{},plans:defaultPlans(),loyalty:{rate:1000,reward:20}});
+let db=load();
+
+const officialCatalog=()=>[
+ {name:'Coupe simple sans teinture noire',price:1000,category:'Coiffure'},
+ {name:'Coupe simple avec teinture noire',price:2000,category:'Coiffure'},
+ {name:'Taper fade',price:2000,category:'Coiffure'},
+ {name:'Coco taillé',price:1000,category:'Coiffure'},
+ {name:'Dreadlocks cheveux naturels sans teinture',price:15000,category:'Coiffure'},
+ {name:'Dreadlocks cheveux naturels avec teinture',price:20000,category:'Coiffure'},
+ {name:'Dreadlocks avec mèches naturelles',price:40000,category:'Coiffure'},
+ {name:'Resserage simple',price:5000,category:'Coiffure'},
+ {name:'Entretien dreadlocks',price:10000,category:'Coiffure'},
+ {name:'Barrel twist',price:5000,category:'Coiffure'},
+ {name:'Nattes simples',price:3000,category:'Coiffure'},
+ {name:'Manucure et pédicure',price:5000,category:'Onglerie'},
+ {name:'Pose capsule (mains + pieds)',price:5000,category:'Onglerie'},
+ {name:'Soins du visage',price:3000,category:'Soins'},
+ {name:'Gommage simple',price:1000,category:'Soins'}
+];
+function seedOfficialCatalog(){
+ const entries=officialCatalog();
+ for(const item of entries){
+  const existing=db.catalog.find(x=>String(x.name||'').trim().toLocaleLowerCase('fr')===item.name.toLocaleLowerCase('fr'));
+  if(existing){existing.price=item.price;existing.category=item.category;}
+  else db.catalog.push({...item,id:uid(),duration:0,createdAt:new Date().toISOString()});
+ }
+}
+function isAdmin(){return (sessionStorage.getItem('faso_signature_role')||'admin')==='admin';}
+function requireAdmin(action='Cette action'){if(isAdmin())return true;alert(action+' est réservée à l’administrateur.');return false;}
+
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');const d=x&&typeof x==='object'?{...blank(),...x}:blank();d.catalog=Array.isArray(d.catalog)?d.catalog:[];d.subscriptions=Array.isArray(d.subscriptions)?d.subscriptions:[];d.loyalty=d.loyalty||{rate:1000,reward:20};d.plans={...defaultPlans(),...(d.plans||{})};d.subscriptionWallets=d.subscriptionWallets||{};return d}catch(e){return blank()}}
+function save(){localStorage.setItem(KEY,JSON.stringify(db));render();if(typeof window.queueFirebaseSync==='function')window.queueFirebaseSync();}
+if(localStorage.getItem('faso_signature_catalog_v2_seeded')!=='1'){seedOfficialCatalog();save();localStorage.setItem('faso_signature_catalog_v2_seeded','1');}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function rowEmpty(cols,msg='Aucun enregistrement.'){return `<tr><td colspan="${cols}" class="empty">${msg}</td></tr>`}
+function del(type,id){if(type==='catalog'&&!requireAdmin('La suppression des tarifs'))return;const item=(db[type]||[]).find(x=>x.id===id);if(type==='services'&&item?.coveredBySubscription){alert('Cette prestation a consommé un crédit abonnement. Pour éviter une erreur de solde, sa suppression est bloquée dans cette version. Contactez l’administrateur pour une correction contrôlée.');return;}if(type==='subscriptions'){alert('La suppression directe d’un abonnement est désactivée pour préserver les crédits reportés et leur historique.');return;}if(!confirm('Confirmer la suppression de cet enregistrement ?'))return;db[type]=db[type].filter(x=>x.id!==id);save()}
+function go(tab){
+ if(tab==='backup'&&!requireAdmin('La sauvegarde et le Cloud')){tab='dashboard';}
+ const roots={dashboard:'dashboard',reports:'dashboard',backup:'dashboard',
+  activitiesHome:'activitiesHome',services:'activitiesHome',cash:'activitiesHome',expenses:'activitiesHome',
+  clientsHome:'clientsHome',clients:'clientsHome',loyalty:'clientsHome',
+  salonHome:'salonHome',catalog:'salonHome',staff:'salonHome',attendance:'salonHome',
+  stockHome:'stockHome',stock:'stockHome'};
+ document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===tab));
+ const n=document.getElementById('navSelect');if(n)n.value=roots[tab]||'dashboard';
+ window.scrollTo({top:0,behavior:'smooth'});render()
+}
+document.getElementById('navSelect').addEventListener('change',e=>go(e.target.value));
+document.getElementById('todayLabel').textContent=new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+function add(formId,type,mapper){document.getElementById(formId).addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const item=mapper(Object.fromEntries(f.entries()));if(item===null)return;item.id=item.id||uid();item.createdAt=new Date().toISOString();db[type].unshift(item);save();e.target.reset();if(e.target.elements.date)e.target.elements.date.value=today();alert('Enregistrement effectué.');});}
+add('serviceForm','services',v=>{
+ const amount=Number(v.amount)||0;
+ if(v.payment==='Crédit abonnement'){
+  const client=db.clients.find(c=>(v.phone&&c.phone===v.phone)||(v.client&&c.name.trim().toLowerCase()===v.client.trim().toLowerCase()));
+  if(!client){alert('Client introuvable : renseignez son nom ou son téléphone exactement comme dans sa fiche.');return null;}
+  const allLots=db.subscriptionWallets[client.id]||[];const lots=allLots.filter(l=>Number(l.balance)>0&&l.expiresAt>=today()).sort((a,b)=>a.expiresAt.localeCompare(b.expiresAt));
+  const available=lots.reduce((a,l)=>a+Number(l.balance||0),0);
+  if(available<amount){alert('Crédit insuffisant. Disponible : '+money(available));return null;}
+  let remaining=amount;const debits=[];for(const lot of lots){const used=Math.min(remaining,Number(lot.balance)||0);lot.balance-=used;remaining-=used;if(used>0)debits.push({lotId:lot.id,amount:used});if(remaining<=0)break;}
+  db.subscriptionWallets[client.id]=allLots;
+  return {...v,amount,paid:false,coveredBySubscription:true,subscriptionClientId:client.id,subscriptionDebits:debits,payment:'Crédit abonnement'};
+ }
+ const item={...v,amount,paid:v.payment!=='Non payé',coveredBySubscription:false};addLoyaltyPoints(item);return item;
+});
+
+add('clientForm','clients',v=>v);
+add('expenseForm','expenses',v=>({...v,amount:Number(v.amount)||0}));
+add('staffForm','staff',v=>({...v,salary:Number(v.salary)||0}));
+add('payrollForm','payroll',v=>({...v,amount:Number(v.amount)||0,date:today()}));
+add('attendanceForm','attendance',v=>v);
+add('stockForm','stock',v=>{const old=db.stock.find(x=>x.name.toLowerCase()===v.name.toLowerCase());if(old){old.qty=Number(v.qty)||0;old.threshold=Number(v.threshold)||0;old.unit=v.unit;old.price=Number(v.price)||0;old.supplier=v.supplier;alert('Produit actualisé.');return {id:old.id,updated:true}}return {...v,qty:Number(v.qty)||0,threshold:Number(v.threshold)||0,price:Number(v.price)||0}});
+document.getElementById('serviceForm').elements.date.value=today();
+document.getElementById('expenseForm').elements.date.value=today();
+document.getElementById('attendanceForm').elements.date.value=today();
+document.getElementById('payrollForm').elements.month.value=today().slice(0,7);
+document.getElementById('serviceFilter').value=today();
+document.getElementById('reportStart').value=today().slice(0,8)+'01';document.getElementById('reportEnd').value=today();
+const initialEnd=new Date();initialEnd.setMonth(initialEnd.getMonth()+1);document.getElementById('subscriptionForm').elements.start.value=today();document.getElementById('subscriptionForm').elements.end.value=initialEnd.toISOString().slice(0,10);
+document.getElementById('serviceFilter').addEventListener('change',render);
+document.getElementById('serviceChoice').addEventListener('change',e=>{const item=db.catalog.find(x=>x.name===e.target.value);if(item)document.getElementById('serviceAmount').value=item.price});
+document.getElementById('catalogForm').addEventListener('submit',e=>{if(!requireAdmin('L’ajout de tarifs'))e.preventDefault();},true);
+add('catalogForm','catalog',v=>({...v,price:Number(v.price)||0,duration:Number(v.duration)||0}));
+document.getElementById('plansForm').addEventListener('submit',e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target).entries());db.plans={essential:{name:'Pass Essentiel',price:Number(v.essentialPrice)||0,credit:Number(v.essentialCredit)||0},comfort:{name:'Pass Confort',price:Number(v.comfortPrice)||0,credit:Number(v.comfortCredit)||0},signature:{name:'Pass Signature',price:Number(v.signaturePrice)||0,credit:Number(v.signatureCredit)||0}};save();alert('Formules enregistrées. Vérifiez leur rentabilité avant commercialisation.');});
+document.getElementById('planChoice').addEventListener('change',syncPlanFields);
+function syncPlanFields(){const p=db.plans[document.getElementById('planChoice').value]||defaultPlans().essential;document.getElementById('planAmount').value=p.price;document.getElementById('planCredit').value=p.credit;}
+document.getElementById('subscriptionForm').addEventListener('submit',e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target).entries());if(v.payment==='Non payé'){alert('Un abonnement ne peut être activé qu’après encaissement.');return;}const client=db.clients.find(c=>c.id===v.clientId);if(!client){alert('Client introuvable.');return;}const start=v.start,end=v.end;if(!start||!end||end<start){alert('Dates d’abonnement invalides.');return;}const amount=Number(v.amount)||0,credit=Number(v.creditGranted)||0;if(amount<=0||credit<0){alert('Montant ou crédit invalide.');return;}const id=uid();const expiry=new Date(end+'T12:00:00');expiry.setMonth(expiry.getMonth()+1);const expiresAt=expiry.toISOString().slice(0,10);const lots=(db.subscriptionWallets[client.id]||[]);lots.push({id:uid(),source:id,amount:credit,balance:credit,expiresAt});db.subscriptionWallets[client.id]=lots;const plan=db.plans[v.planCode];db.subscriptions.unshift({id,clientId:client.id,plan:plan.name,planCode:v.planCode,amount,creditGranted:credit,start,end,expiresAt,payment:v.payment,paid:true,paidAt:today(),note:v.note||'',createdAt:new Date().toISOString()});client.type='Abonné';client.expiry=end;save();e.target.reset();document.getElementById('subscriptionForm').elements.start.value=today();const d=new Date();d.setMonth(d.getMonth()+1);document.getElementById('subscriptionForm').elements.end.value=d.toISOString().slice(0,10);syncPlanFields();alert('Abonnement activé. Le solde disponible inclut les crédits reportés encore valides.');});
+document.getElementById('importFile').addEventListener('change',async e=>{if(!requireAdmin('L’importation des sauvegardes')){e.target.value='';return;}const file=e.target.files[0];if(!file)return;try{const x=JSON.parse(await file.text());if(!x||!Array.isArray(x.clients)||!Array.isArray(x.services))throw Error('Structure JSON non reconnue');if(!confirm('Remplacer toutes les données actuelles par cette sauvegarde ? Faites un export avant de continuer.'))return;db={...blank(),...x};save();alert('Sauvegarde importée.');}catch(err){alert('Import impossible : '+err.message)}e.target.value=''});
+function exportData(reason='manuel'){if(!requireAdmin('L’exportation des sauvegardes'))return false;try{const payload={...db,exportedAt:new Date().toISOString(),app:'FASO SIGNATURE',backupReason:reason};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Faso-Signature-sauvegarde-'+today()+'-'+reason+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);return true}catch(e){alert('La sauvegarde locale n’a pas pu être préparée : '+e.message);return false}}
+function clearData(){if(!requireAdmin('L’effacement des données'))return;if(!confirm('ATTENTION : supprimer définitivement toutes les données locales de cette installation ?'))return;if(!confirm('Dernière confirmation : avez-vous une sauvegarde JSON vérifiée ?'))return;db=blank();save();alert('Données locales effacées.')}
+function openForm(type){go(type==='service'?'services':'clients');const el=document.querySelector(type==='service'?'#serviceForm input[name="client"]':'#clientForm input[name="name"]');el?.focus()}
+function closeModal(){document.getElementById('editModal').classList.remove('show')}
+
+function printSection(tab){go(tab);setTimeout(()=>window.print(),150)}
+function printClients(){printSection('clients')}
+function printCashJournal(){printSection('cash')}
+function printAttendance(){printSection('attendance')}
+function printServices(){printSection('services')}
+function printSubscriptionTicket(id){const x=db.subscriptions.find(v=>v.id===id);if(!x)return;const c=db.clients.find(v=>v.id===x.clientId);const w=window.open('','_blank','width=420,height=650');if(!w){alert('Autorisez les fenêtres contextuelles pour imprimer le ticket.');return}w.document.write(`<!doctype html><html lang="fr"><meta charset="utf-8"><title>Ticket abonnement</title><body style="font:11px Arial;padding:6px;width:52mm;margin:auto"><center><h2>FASO SIGNATURE</h2><p>Salon de coiffure · Sakabi, Bobo-Dioulasso</p><hr><h3>TICKET ABONNEMENT</h3></center><p>Client : ${esc(c?.name||'—')}</p><p>Formule : ${esc(x.plan)}</p><p>Validité : ${esc(x.start)} au ${esc(x.end)}</p><p>Crédit ajouté : ${money(x.creditGranted||0)}</p><p>Paiement : ${esc(x.payment)} — ${x.paid?'PAYÉ':'NON PAYÉ'}</p><h2>Montant : ${money(x.amount)}</h2><center>Merci de votre confiance !</center><script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close()}
+function printTicket(id){
+ const x=db.services.find(v=>v.id===id);if(!x)return;
+ const w=window.open('','_blank','width=360,height=650');if(!w){alert("Autorisez les fenêtres contextuelles pour imprimer le ticket.");return}
+ const width=localStorage.getItem('faso_ticket_width')||'58';
+ w.document.write(`<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Ticket FASO SIGNATURE</title><style>@page{size:${width}mm auto;margin:2mm}*{box-sizing:border-box}body{font:11px/1.35 Arial,sans-serif;width:${width==='80'?'74':'52'}mm;margin:0 auto;color:#111}.center{text-align:center}.line{border-top:1px dashed #555;margin:8px 0}.total{font-size:16px;font-weight:bold}h2{font-size:16px;margin:2px}h3{font-size:12px;margin:5px}p{margin:5px 0}small{color:#555}</style></head><body><div class="center"><h2>FASO SIGNATURE</h2><p>Coiffure homme & dame<br>Sakabi · Bobo-Dioulasso</p><div class="line"></div><h3>TICKET DE CAISSE</h3></div><p>Date : ${esc(x.date)} ${esc(x.time||'')}</p><p>Client : ${esc(x.client||'Client')}</p><p>Prestation : ${esc(x.service)}</p><p>Coiffeur : ${esc(x.hairdresser||'—')}</p><p>Paiement : ${esc(x.payment||'—')} ${x.coveredBySubscription?'(crédit abonné)':(x.paid?'— PAYÉ':'— NON PAYÉ')}</p><div class="line"></div><p class="total">TOTAL : ${money(x.amount)}</p><div class="line"></div><p class="center">Merci de votre visite !<br><small>FASO SIGNATURE</small></p><script>window.onload=()=>window.print()<\/script></body></html>`);
+ w.document.close();
+}
+
+function editService(id){
+ const x=db.services.find(v=>v.id===id);if(!x)return;if(x.coveredBySubscription){alert('Cette prestation a été réglée par crédit abonnement. La modification rapide est désactivée pour protéger le solde du client.');return;}
+ const client=prompt('Nom du client :',x.client||'');if(client===null)return;
+ const service=prompt('Prestation :',x.service||'');if(service===null)return;
+ const hairdresser=prompt('Coiffeur responsable :',x.hairdresser||'');if(hairdresser===null)return;
+ const amount=prompt('Montant en FCFA :',String(x.amount));if(amount===null)return;
+ if(amount.trim()===''||!Number.isFinite(Number(amount))||Number(amount)<0){alert('Montant invalide.');return}
+ const payment=prompt('Mode de paiement (Espèces, Mobile Money, Carte, Non payé) :',x.payment||'Espèces');if(payment===null)return;
+ if(!['espèces','mobile money','carte','non payé'].includes(payment.trim().toLowerCase())){alert('Mode de paiement non reconnu.');return;}x.client=client.trim();x.service=service.trim();x.hairdresser=hairdresser.trim();x.amount=Number(amount);x.payment=payment.trim();x.paid=x.payment.toLowerCase()!=='non payé';
+ save();alert('Prestation modifiée.');
+}
+function manageLock(){if(localStorage.getItem('faso_signature_admin_pin')&&localStorage.getItem('faso_signature_user_pin')){lockApp();return}setupAccess()}
+function setupAccess(){const a=prompt('Code PIN ADMIN (4 à 8 chiffres) :');if(a===null)return;if(!/^\d{4,8}$/.test(a)){alert('PIN admin invalide.');return}const b=prompt('Code PIN USER (4 à 8 chiffres), différent du PIN admin :');if(b===null)return;if(!/^\d{4,8}$/.test(b)||b===a){alert('PIN utilisateur invalide ou identique au PIN admin.');return}localStorage.setItem('faso_signature_admin_pin',a);localStorage.setItem('faso_signature_user_pin',b);alert('Accès Admin et User configurés sur cet appareil.');lockApp()}
+function lockApp(){document.getElementById('lockScreen').classList.add('show');document.getElementById('unlockPin').value='';document.getElementById('unlockRole').value='admin';}
+function unlockApp(){const pin=document.getElementById('unlockPin').value,role=document.getElementById('unlockRole').value;const key=role==='admin'?'faso_signature_admin_pin':'faso_signature_user_pin';if(pin===localStorage.getItem(key)){sessionStorage.setItem('faso_signature_role',role);document.getElementById('lockScreen').classList.remove('show');document.getElementById('lockError').textContent='';applyRole()}else document.getElementById('lockError').textContent='Code incorrect ou profil non configuré.';}
+function applyRole(){const role=sessionStorage.getItem('faso_signature_role')||'admin';const user=role==='user';const ns=document.getElementById('navSelect');if(ns){Array.from(ns.options).forEach(o=>{o.hidden=user&&['staff'].includes(o.value);});}const backup=document.getElementById('backup');if(backup)backup.style.display=user?'none':'';document.querySelectorAll('#catalogForm,#plansForm,#pointsRate,#pointsReward,#backup').forEach(el=>{el.style.display=user?'none':'';});document.querySelectorAll('#catalogRows button').forEach(el=>{el.style.display=user?'none':'';});document.querySelectorAll('#staff form,#staff .tablewrap,#expenses form,#expenses .tablewrap,#subscriptionForm').forEach(el=>{el.style.display=user?'none':'';});if(user&&document.getElementById('backup').classList.contains('active'))go('dashboard');if(user&&document.getElementById('catalog').classList.contains('active'))go('salonHome');const lock=document.querySelector('.headerline button');if(lock)lock.textContent=(user?'USER':'ADMIN')+' · Verrouiller';}
+function saveLoyaltyRules(){if((sessionStorage.getItem('faso_signature_role')||'admin')!=='admin'){alert('Réservé à l’administrateur.');return}db.loyalty={rate:Math.max(1,Number(document.getElementById('pointsRate').value)||1000),reward:Math.max(1,Number(document.getElementById('pointsReward').value)||20)};save();alert('Barème fidélité enregistré.');}
+function editCatalog(id){if(!requireAdmin('La modification des tarifs'))return;const x=db.catalog.find(v=>v.id===id);if(!x)return;const n=prompt('Nom de la prestation :',x.name);if(n===null)return;const pr=prompt('Tarif FCFA :',x.price);if(pr===null||!Number.isFinite(Number(pr))||Number(pr)<0){alert('Tarif invalide.');return}x.name=n.trim();x.price=Number(pr);save()}
+function addLoyaltyPoints(service){if(!service.paid||service.loyaltyCredited)return;const rate=Math.max(1,Number(db.loyalty?.rate)||1000);const points=Math.floor((Number(service.amount)||0)/rate);const c=db.clients.find(v=>(service.phone&&v.phone===service.phone)||(service.client&&v.name.trim().toLowerCase()===service.client.trim().toLowerCase()));if(points>0&&c)c.points=(Number(c.points)||0)+points;service.loyaltyCredited=true;}
+function waNumber(phone){let n=String(phone||'').replace(/\D/g,'');if(n.length===8)n='226'+n;return n;}
+function sendWhatsApp(phone,message){const n=waNumber(phone);if(!n){alert('Ce client n’a pas de numéro de téléphone valide.');return;}window.open('https://wa.me/'+n+'?text='+encodeURIComponent(message),'_blank','noopener');}
+function weeklyClientMessage(id){const c=db.clients.find(x=>x.id===id);if(!c)return;sendWhatsApp(c.phone,'Bonjour '+c.name+', toute l’équipe de FASO SIGNATURE vous souhaite une excellente semaine ! Nous serons ravis de vous accueillir à nouveau au salon. Pour un rendez-vous, répondez à ce message.');}
+function expiryMessage(id){const x=db.subscriptions.find(v=>v.id===id);if(!x)return;const c=db.clients.find(v=>v.id===x.clientId);if(!c)return;sendWhatsApp(c.phone,'Bonjour '+c.name+', votre abonnement '+x.plan+' chez FASO SIGNATURE arrive à échéance le '+x.end+'. Pensez à le renouveler au salon pour continuer à profiter de vos avantages. Merci pour votre confiance !');}
+function renderReports(){const a=document.getElementById('reportStart').value||'0000-00-00',b=document.getElementById('reportEnd').value||'9999-99-99';const inRange=d=>d>=a&&d<=b;const svc=db.services.filter(x=>inRange(x.date));const revServices=svc.filter(x=>x.paid&&!x.coveredBySubscription).reduce((t,x)=>t+(Number(x.amount)||0),0);const revSubs=db.subscriptions.filter(x=>x.paid&&inRange(x.paidAt||x.start)).reduce((t,x)=>t+(Number(x.amount)||0),0);const exp=db.expenses.filter(x=>inRange(x.date)).reduce((t,x)=>t+(Number(x.amount)||0),0);const rev=revServices+revSubs;document.getElementById('rRevenue').textContent=money(rev);document.getElementById('rExpenses').textContent=money(exp);document.getElementById('rNet').textContent=money(rev-exp);document.getElementById('rCount').textContent=svc.length;const tally=(arr,key)=>{const m={};arr.forEach(x=>{const k=x[key]||'Non renseigné';m[k]=(m[k]||0)+1});return Object.entries(m).sort((x,y)=>y[1]-x[1]).slice(0,8).map(([k,v])=>'<div style="padding:5px 0;border-bottom:1px solid var(--line)">'+esc(k)+' <strong>· '+v+'</strong></div>').join('')||'Aucune donnée';};document.getElementById('rTopServices').innerHTML=tally(svc,'service');document.getElementById('rHairdressers').innerHTML=tally(svc,'hairdresser');}
+function render(){
+ const rev=db.services.filter(x=>x.date===today()&&x.paid).reduce((a,x)=>a+x.amount,0)+db.subscriptions.filter(x=>(x.paidAt||x.start)===today()&&x.paid).reduce((a,x)=>a+x.amount,0);
+ const exp=db.expenses.filter(x=>x.date===today()).reduce((a,x)=>a+x.amount,0);
+ document.getElementById('mRevenue').textContent=money(rev);document.getElementById('mExpenses').textContent=money(exp);
+ document.getElementById('mServices').textContent=db.services.filter(x=>x.date===today()).length;document.getElementById('mClients').textContent=db.clients.length;
+ document.getElementById('cashTotal').textContent=money(db.services.filter(x=>x.paid&&!x.coveredBySubscription).reduce((a,x)=>a+x.amount,0)+db.subscriptions.filter(x=>x.paid).reduce((a,x)=>a+x.amount,0));
+ document.getElementById('cashCount').textContent=db.services.filter(x=>x.paid&&!x.coveredBySubscription).length+db.subscriptions.filter(x=>x.paid).length;
+ const recent=db.services.slice(0,5);document.getElementById('recentActivity').innerHTML=recent.length?recent.map(x=>`<div style="padding:5px 0;border-bottom:1px solid var(--line)"><strong>${esc(x.service)}</strong> · ${esc(x.client||'Client non renseigné')}<br><span class="muted">${esc(x.date)} · ${money(x.amount)}</span></div>`).join(''):'Aucune activité enregistrée.';
+ const alerts=db.stock.filter(x=>x.qty<=x.threshold);document.getElementById('stockAlerts').innerHTML=alerts.length?alerts.map(x=>`<div style="padding:5px 0">${esc(x.name)} : <strong>${esc(x.qty)} ${esc(x.unit)}</strong> <span class="badge warn">À réapprovisionner</span></div>`).join(''):'Aucune alerte de stock.';
+ document.getElementById('serviceRows').innerHTML=db.services.filter(x=>!document.getElementById('serviceFilter').value||x.date===document.getElementById('serviceFilter').value).map(x=>`<tr><td>${esc(x.date)}<span class="small">${esc(x.time||'')}</span></td><td>${esc(x.client||'—')}<span class="small">${esc(x.phone||'')}</span></td><td>${esc(x.service)}</td><td>${esc(x.hairdresser||'—')}</td><td><strong>${money(x.amount)}</strong></td><td>${x.coveredBySubscription?'<span class="badge ok">Crédit abonnement</span>':(x.paid?`<span class="badge ok">${esc(x.payment)}</span>`:'<span class="badge warn">Non payé</span>')}</td><td><div class="actions"><button class="secondary" onclick="editService('${x.id}')">Modifier</button><button class="danger" onclick="del('services','${x.id}')">Supprimer</button><button class="gold" onclick="printTicket('${x.id}')">Ticket</button></div></td></tr>`).join('')||rowEmpty(7);
+ document.getElementById('clientRows').innerHTML=db.clients.map(x=>`<tr><td><strong>${esc(x.name)}</strong><span class="small">${esc(x.note||'')}</span></td><td>${esc(x.phone||'—')}</td><td>${esc(x.type)}</td><td>${esc(x.expiry||'—')}</td><td><button class="secondary" onclick="weeklyClientMessage('${x.id}')">Message semaine</button></td><td><button class="danger" onclick="del('clients','${x.id}')">Supprimer</button></td></tr>`).join('')||rowEmpty(6);
+ document.getElementById('cashRows').innerHTML=[...db.services.filter(x=>x.paid).map(x=>({date:x.date,label:`${x.service} · ${x.client||'Client'}`,payment:x.payment,amount:x.amount})),...db.subscriptions.filter(x=>x.paid).map(x=>({date:(x.paidAt||x.start),label:`Abonnement ${x.plan} · ${db.clients.find(c=>c.id===x.clientId)?.name||'Client'}`,payment:x.payment,amount:x.amount}))].sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.label)}</td><td>${esc(x.payment)}</td><td><strong>${money(x.amount)}</strong></td></tr>`).join('')||rowEmpty(4);
+ document.getElementById('expenseRows').innerHTML=db.expenses.map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.category)}<span class="small">${esc(x.label)}</span></td><td>${esc(x.beneficiary||'—')}</td><td>${money(x.amount)}</td><td><button class="danger" onclick="del('expenses','${x.id}')">Supprimer</button></td></tr>`).join('')||rowEmpty(5);
+ document.getElementById('staffRows').innerHTML=db.staff.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.role)}</td><td>${esc(x.phone||'—')}</td><td>${money(x.salary)}</td><td><button class="danger" onclick="del('staff','${x.id}')">Supprimer</button></td></tr>`).join('')||rowEmpty(5);
+ document.getElementById('payrollRows').innerHTML=db.payroll.map(x=>{const s=db.staff.find(y=>y.id===x.staffId);return `<tr><td>${esc(x.date)}</td><td>${esc(s?.name||'Employé supprimé')}</td><td>${esc(x.month)}</td><td>${money(x.amount)}</td><td>${esc(x.note||'')}</td></tr>`}).join('')||rowEmpty(5);
+ document.getElementById('attendanceRows').innerHTML=db.attendance.map(x=>{const s=db.staff.find(y=>y.id===x.staffId);return `<tr><td>${esc(x.date)}</td><td>${esc(s?.name||'Employé supprimé')}</td><td>${esc(x.start||'—')} – ${esc(x.end||'—')}</td><td>${esc(x.status)}</td><td>${esc(x.note||'')}</td><td><button class="danger" onclick="del('attendance','${x.id}')">Supprimer</button></td></tr>`}).join('')||rowEmpty(6);
+ document.getElementById('stockRows').innerHTML=db.stock.map(x=>`<tr><td><strong>${esc(x.name)}</strong><span class="small">${esc(x.supplier||'')}</span></td><td>${esc(x.qty)} ${esc(x.unit)}</td><td>${esc(x.threshold)} ${esc(x.unit)}</td><td>${money(x.price)}</td><td>${x.qty<=x.threshold?'<span class="badge warn">Stock bas</span>':'<span class="badge ok">Disponible</span>'}</td><td><button class="danger" onclick="del('stock','${x.id}')">Supprimer</button></td></tr>`).join('')||rowEmpty(6);
+ const opts=db.staff.map(x=>`<option value="${esc(x.name)}">`).join('');document.getElementById('staffOptions').innerHTML=opts;
+ document.getElementById('clientOptions').innerHTML=db.clients.map(x=>`<option value="${esc(x.name)}">`).join('');
+ const staffOpts=db.staff.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')||'<option value="">Ajoutez d’abord un employé</option>';
+ document.getElementById('payStaff').innerHTML=staffOpts;document.getElementById('attendanceStaff').innerHTML=staffOpts;
+ document.getElementById('catalogRows').innerHTML=db.catalog.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.category||'—')}</td><td>${x.duration||'—'} min</td><td><strong>${money(x.price)}</strong></td><td><button class="secondary" onclick="editCatalog('${x.id}')">Modifier</button> <button class="danger" onclick="del('catalog','${x.id}')">Supprimer</button></td></tr>`).join('')||rowEmpty(5,'Aucune prestation tarifée. Ajoutez vos tarifs ci-dessus.');
+ const choice=document.getElementById('serviceChoice');const selected=choice.value;choice.innerHTML='<option value="">Choisir une prestation</option>'+db.catalog.map(x=>`<option value="${esc(x.name)}">${esc(x.name)} — ${money(x.price)}</option>`).join('');if(db.catalog.some(x=>x.name===selected))choice.value=selected;
+ document.getElementById('subscriptionClient').innerHTML=db.clients.map(x=>`<option value="${x.id}">${esc(x.name)} · ${esc(x.phone||'')}</option>`).join('')||'<option value="">Ajoutez d’abord un client</option>';
+ document.getElementById('subscriptionRows').innerHTML=db.subscriptions.map(x=>{const c=db.clients.find(y=>y.id===x.clientId);return `<tr><td>${esc(c?.name||'Client supprimé')}</td><td>${esc(x.plan)}</td><td>${esc(x.start)} au ${esc(x.end)}</td><td>${money(x.creditGranted||0)}</td><td>${money(x.amount)}</td><td>${x.paid?'Payé':'Non payé'}</td><td><button class="gold" onclick="printSubscriptionTicket('${x.id}')">Ticket</button> <button class="secondary" onclick="expiryMessage('${x.id}')">WhatsApp fin</button></td></tr>`}).join('')||rowEmpty(7);
+ document.getElementById('walletRows').innerHTML=db.clients.map(c=>{const lots=(db.subscriptionWallets[c.id]||[]).filter(l=>Number(l.balance)>0&&l.expiresAt>=today());const bal=lots.reduce((t,l)=>t+Number(l.balance||0),0);const next=lots.map(l=>l.expiresAt).sort()[0]||'—';return `<tr><td>${esc(c.name)}</td><td><strong>${money(bal)}</strong></td><td>${esc(next)}</td></tr>`}).join('')||rowEmpty(3);
+ const pf=document.getElementById('plansForm');if(pf){for(const k of ['essential','comfort','signature']){const cap=k[0].toUpperCase()+k.slice(1);pf.elements[k+'Price'].value=db.plans[k].price;pf.elements[k+'Credit'].value=db.plans[k].credit;}}
+ const pc=document.getElementById('planChoice');if(pc){const keep=pc.value;pc.innerHTML=Object.entries(db.plans).map(([k,v])=>`<option value="${k}">${esc(v.name)} — ${money(v.price)}</option>`).join('');pc.value=db.plans[keep]?keep:'essential';syncPlanFields();}
+ document.getElementById('loyaltyRows').innerHTML=db.clients.map(c=>`<tr><td>${esc(c.name)}</td><td>${esc(c.phone||'—')}</td><td><strong>${Number(c.points)||0}</strong></td><td>${(Number(c.points)||0)>=(Number(db.loyalty?.reward)||20)?'Récompense disponible':'En cours'}</td></tr>`).join('')||rowEmpty(4);
+ document.getElementById('pointsRate').value=db.loyalty?.rate||1000;document.getElementById('pointsReward').value=db.loyalty?.reward||20;
+ renderReports();
+ document.getElementById('dataInfo').textContent=`${db.clients.length} clients · ${db.services.length} prestations · ${db.catalog.length} tarifs · ${db.subscriptions.length} abonnements · ${db.expenses.length} dépenses · ${db.staff.length} employés · ${db.stock.length} produits. Dernière actualisation : ${new Date().toLocaleString('fr-FR')}.`;
+}
+render();
+if(localStorage.getItem('faso_signature_admin_pin')&&localStorage.getItem('faso_signature_user_pin')){lockApp()}else{sessionStorage.setItem('faso_signature_role','admin')}
+</script>
+<script>
+// Synchronisation automatique Firebase / Firestore.
+// Les données restent d'abord enregistrées localement ; une copie est ensuite synchronisée
+// avec le compte Firebase connecté. Les changements reçus du cloud ne sont pas renvoyés en boucle.
+(function(){
+ const cfg={
+  apiKey:"AIzaSyCXmMVcGmXxTR9OjWY-KVeIkhJR-BN_lpU",
+  authDomain:"faso-signature.firebaseapp.com",
+  projectId:"faso-signature",
+  storageBucket:"faso-signature.firebasestorage.app",
+  messagingSenderId:"646286665865",
+  appId:"1:646286665865:web:7e6561a10a16b18c9e3e58",
+  measurementId:"G-MRE1J6TQ4V"
+ };
+ let auth=null, cloudDb=null, initPromise=null, unsubscribe=null;
+ let activeUid=null, syncReady=false, applyingRemote=false, syncTimer=null;
+ const docRef=uid=>cloudDb.collection('users').doc(uid).collection('salonData').doc('main');
+ const statusEl=()=>document.getElementById('cloudStatus');
+ function status(msg,ok=false){
+  const el=statusEl();
+  if(el){el.textContent=msg;el.className=ok?'notice success':'notice';}
+ }
+ function loadScript(src){
+  return new Promise((resolve,reject)=>{
+   const sc=document.createElement('script');let settled=false;
+   const timer=setTimeout(()=>{if(!settled){settled=true;sc.remove();reject(Error('Délai dépassé pendant le chargement de Firebase.'));}},15000);
+   sc.src=src;sc.async=true;
+   sc.onload=()=>{if(settled)return;settled=true;clearTimeout(timer);resolve();};
+   sc.onerror=()=>{if(settled)return;settled=true;clearTimeout(timer);reject(Error('Impossible de charger le module Firebase : '+src));};
+   document.head.appendChild(sc);
+  });
+ }
+ async function ensureFirebase(){
+  if(auth&&cloudDb)return;
+  if(initPromise)return initPromise;
+  initPromise=(async()=>{
+   const base='https://www.gstatic.com/firebasejs/10.14.1/';
+   if(!window.firebase||!firebase.apps)await loadScript(base+'firebase-app-compat.js');
+   if(!window.firebase||!firebase.auth)await loadScript(base+'firebase-auth-compat.js');
+   if(!window.firebase||!firebase.firestore)await loadScript(base+'firebase-firestore-compat.js');
+   if(!window.firebase||!firebase.auth||!firebase.firestore)throw Error('Les modules Firebase ne sont pas disponibles.');
+   if(!firebase.apps.length)firebase.initializeApp(cfg);
+   auth=firebase.auth();cloudDb=firebase.firestore();
+   auth.onAuthStateChanged(handleAuthChange);
+  })().catch(e=>{initPromise=null;throw e;});
+  return initPromise;
+ }
+ function stopListener(){
+  if(unsubscribe){unsubscribe();unsubscribe=null;}
+  activeUid=null;syncReady=false;
+  if(syncTimer){clearTimeout(syncTimer);syncTimer=null;}
+ }
+ function handleAuthChange(user){
+  stopListener();
+  if(!user){status('Non connecté. Les données restent sur cet appareil.');return;}
+  activeUid=user.uid;
+  const email=document.getElementById('cloudEmail');if(email)email.value=user.email||'';
+  status('Connecté à Firebase. Préparation de la synchronisation…');
+  let firstSnapshot=true;
+  unsubscribe=docRef(user.uid).onSnapshot(async snap=>{
+   if(activeUid!==user.uid)return;
+   try{
+    if(firstSnapshot){
+     firstSnapshot=false;
+     if(snap.exists&&snap.data()&&snap.data().data){
+      const remote=snap.data().data;
+      const localJson=JSON.stringify(db), remoteJson=JSON.stringify(remote);
+      if(localJson!==remoteJson){
+       const restore=confirm(
+        'Une sauvegarde FASO SIGNATURE existe déjà dans Firebase.\n\n' +
+        'OK : télécharger une copie de sécurité de cet appareil puis charger les données Firebase sur cet appareil.\n' +
+        'Annuler : garder les données de cet appareil et mettre Firebase à jour avec celles-ci.'
+       );
+       if(restore){
+        if(!exportData('avant-synchronisation-firebase')){status('Synchronisation interrompue : sauvegarde locale impossible.');stopListener();return;}
+        applyCloudData(remote);
+        status('Données Firebase chargées sur cet appareil. Synchronisation automatique active.',true);
+       }else{
+        if(!confirm('Remplacer la sauvegarde Firebase par les données actuellement sur cet appareil ? Une copie JSON locale sera téléchargée avant l’envoi.')){
+         status('Synchronisation en pause : aucune donnée n’a été remplacée. Utilisez les boutons d’envoi/restauration lorsque vous êtes prêt.');
+         stopListener();return;
+        }
+        if(!exportData('avant-envoi-firebase')){status('Synchronisation interrompue : sauvegarde locale impossible.');stopListener();return;}
+        await writeCloud(user.uid);
+        status('Données de cet appareil envoyées à Firebase. Synchronisation automatique active.',true);
+       }
+      }else{
+       status('Données identiques. Synchronisation automatique active.',true);
+      }
+     }else{
+      await writeCloud(user.uid);
+      status('Première sauvegarde créée dans Firebase. Synchronisation automatique active.',true);
+     }
+     syncReady=true;
+     return;
+    }
+    if(!snap.exists||!snap.data()||!snap.data().data)return;
+    const incoming=snap.data().data;
+    if(JSON.stringify(incoming)!==JSON.stringify(db)){
+     applyCloudData(incoming);
+     status('Mise à jour reçue depuis un autre appareil · '+new Date().toLocaleTimeString('fr-FR'),true);
+    }
+   }catch(e){status('Erreur de synchronisation : '+(e.code||e.message));}
+  },err=>status('Écoute Firebase interrompue : '+(err.code||err.message)));
+ }
+ function applyCloudData(incoming){
+  if(!incoming||!Array.isArray(incoming.clients)||!Array.isArray(incoming.services))throw Error('Les données Firebase ne sont pas compatibles avec cette version.');
+  applyingRemote=true;
+  try{
+   db={...blank(),...incoming};
+   localStorage.setItem(KEY,JSON.stringify(db));
+   render();
+  }finally{applyingRemote=false;}
+ }
+ async function writeCloud(uid){
+  const payload=JSON.stringify(db);
+  if(payload.length>850000)throw Error('Données trop volumineuses pour un seul document Firestore. Exportez une sauvegarde et faites évoluer le stockage par collections.');
+  await docRef(uid).set({
+   data:db,
+   schemaVersion:2,
+   updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
+   updatedBy:uid
+  });
+ }
+ window.queueFirebaseSync=function(){
+  if(applyingRemote||!auth||!auth.currentUser||!syncReady||auth.currentUser.uid!==activeUid)return;
+  if(syncTimer)clearTimeout(syncTimer);
+  syncTimer=setTimeout(async()=>{
+   syncTimer=null;
+   const uid=activeUid;
+   try{
+    await writeCloud(uid);
+    if(activeUid===uid)status('Synchronisé automatiquement · '+new Date().toLocaleTimeString('fr-FR'),true);
+   }catch(e){status('Synchronisation automatique impossible : '+(e.code||e.message));}
+  },900);
+ };
+ window.cloudSignIn=async function(){
+  if(!requireAdmin('L’accès au Cloud'))return;
+  status('Connexion à Firebase…');
+  try{
+   await ensureFirebase();
+   const email=document.getElementById('cloudEmail').value.trim();
+   const password=document.getElementById('cloudPassword').value;
+   if(!email||!password)throw Error('Saisissez votre e-mail et votre mot de passe Firebase.');
+   await auth.signInWithEmailAndPassword(email,password);
+   document.getElementById('cloudPassword').value='';
+   status('Connexion réussie. Initialisation de la synchronisation…',true);
+  }catch(e){status('Connexion impossible : '+(e.code||e.message));}
+ };
+ window.cloudSignOut=async function(){
+  if(!requireAdmin('L’accès au Cloud'))return;
+  try{await ensureFirebase();await auth.signOut();status('Déconnecté. Les données locales sont conservées.');}
+  catch(e){status('Déconnexion impossible : '+(e.code||e.message));}
+ };
+ window.syncToCloud=async function(){
+  if(!requireAdmin('L’accès au Cloud'))return;
+  try{
+   await ensureFirebase();const user=auth.currentUser;
+   if(!user)throw Error('Connectez-vous d’abord à Firebase.');
+   if(!exportData('avant-envoi-cloud'))throw Error('Sauvegarde locale impossible : envoi annulé.');
+   if(!confirm('Une copie JSON vient d’être préparée. Remplacer toute la sauvegarde Firebase par les données de cet appareil ?'))return;
+   await writeCloud(user.uid);syncReady=true;
+   status('Envoi manuel terminé. Synchronisation automatique active.',true);
+  }catch(e){status('Échec de l’envoi : '+(e.code||e.message));}
+ };
+ window.syncFromCloud=async function(){
+  if(!requireAdmin('L’accès au Cloud'))return;
+  try{
+   await ensureFirebase();const user=auth.currentUser;
+   if(!user)throw Error('Connectez-vous d’abord à Firebase.');
+   const snap=await docRef(user.uid).get();
+   if(!snap.exists||!snap.data().data)throw Error('Aucune sauvegarde trouvée dans ce compte Firebase.');
+   if(!confirm('La restauration remplacera toutes les données locales. Continuer ?'))return;
+   if(!exportData('avant-restauration-cloud'))throw Error('Sauvegarde locale impossible : restauration annulée.');
+   applyCloudData(snap.data().data);syncReady=true;
+   status('Restauration terminée. Synchronisation automatique active.',true);
+  }catch(e){status('Échec de la restauration : '+(e.code||e.message));}
+ };
+ // Précharge le SDK sans bloquer l'utilisation hors ligne de l'application.
+ ensureFirebase().catch(e=>status('Firebase non disponible pour le moment : '+e.message));
+})();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker non enregistré',err)));
+}
+</script>
+</body></html>
